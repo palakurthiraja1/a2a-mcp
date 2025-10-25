@@ -1,0 +1,28 @@
+
+services:
+  ui_host:
+    build:
+      context: ui
+      dockerfile: Containerfile
+    ports:
+      - "12000:12000"
+    env_file: .env.ui_host
+    depends_on:
+      - weather_agent
+      - trip_agent
+
+  weather_agent:
+    build:
+      context: .
+      dockerfile: airbnb_planner_multiagent/weather_agent/Dockerfile
+    env_file: .env.weather_agent
+    ports:
+      - "10001:10001"
+
+  trip_agent:
+    build:
+      context: .
+      dockerfile: airbnb_planner_multiagent/trip_planner_agent/Dockerfile
+    env_file: .env.trip_agent
+    ports:
+      - "10002:10002"
